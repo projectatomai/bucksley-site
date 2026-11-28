@@ -820,7 +820,7 @@ def privacy():
         </section>
         <section id="feedback">
           <h2>Feedback and support</h2>
-          <p>Help and feedback for Bucksley go through the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form at projectatom.ai</a>. We receive the app you pick, your message and, only if you add it, your email address. The note is emailed to our team through Cloudflare Email. If you leave an email, we reply to it and keep it in our contact list (HubSpot) so we can follow up. If you leave it out, we can’t reply.</p>
+          <p>Help and feedback for Bucksley go through the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form at projectatom.ai</a>. We receive the app you pick, your message and, only if you add it, your email address. The note is emailed to our team through Cloudflare Email. If you leave an email, we use it to reply and follow up. If you leave it out, we can’t reply.</p>
           <p>The app never sends a report on its own. Only what you type into the form is sent, so please leave private files and details out of it.</p>
         </section>
         <section id="contact">
