@@ -1,6 +1,5 @@
 // Cloudflare Pages Function. _routes.json limits it to the paths below, so every other
 // request is served straight from static assets.
-//  - /analytics-consent.gif?choice=granted|denied sets the first-party consent cookie.
 //  - /downloads/<file> streams installers from the R2 bucket bound as DOWNLOADS (when bound),
 //    so installers over Pages' 25 MiB file limit keep their URLs on the site.
 //  - LEGACY_APPCAST sends old app builds to the feed they can still verify.
@@ -11,16 +10,6 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
-
-  if (path === '/analytics-consent.gif') {
-    const choice = url.searchParams.get('choice');
-    const response = await next();
-    if (choice !== 'granted' && choice !== 'denied') return response;
-    const out = new Response(response.body, response);
-    out.headers.append('Set-Cookie', `analytics_consent=${choice}; Path=/; Max-Age=34560000; Secure; SameSite=Lax`);
-    out.headers.set('Cache-Control', 'no-store');
-    return out;
-  }
 
   if (LEGACY_APPCAST && path === LEGACY_APPCAST.path && LEGACY_APPCAST.userAgent.test(request.headers.get('user-agent') || '')) {
     return Response.redirect(new URL(LEGACY_APPCAST.to, url).toString(), 307);

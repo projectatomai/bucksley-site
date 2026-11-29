@@ -15,7 +15,6 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bucksley.ai"
-GA = "G-NZ4KDPXME2"
 GSC = "7iIXr-PMFJ_aGS43oSrPEZ5DRntgBF09yLD61lN2gac"  # google-site-verification token for the home page, once Search Console has one
 BING = "E2001B47E91F72A19BB1E8E642B26928"  # account-wide msvalidate.01 token
 V = "20261125"  # cache-buster for the icon, favicon and social card
@@ -128,7 +127,8 @@ def head(path, title, desc, graph, noindex=False, home=False):
              '  <link rel="stylesheet" href="/assets/site.css">',
              '  <link rel="stylesheet" href="/atom-family.css">' if home else None,
              '  <link rel="stylesheet" href="/project-atom/project-atom-promo.css?v=20261126b">' if home else None,
-             f'  <script src="/assets/analytics.js" data-ga="{GA}" data-site="bucksley" data-host="bucksley.ai" data-privacy="/privacy/" data-footer=".footer nav" data-css="/assets/analytics.css" defer></script>',
+             '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
+             '  <script src="/assets/visitor-odometer.v1.js" defer></script>' if home else None,
              '  <script src="/assets/site.js" defer></script>' if home else None,
              '  <script src="/assets/share.js" defer></script>' if home else None,
              f'  <title>{title}</title>', ('  ' + ld(graph)) if graph else None]
@@ -529,6 +529,7 @@ def index():
     </section>
 '''
     # Community and newsletter callouts, </main> and the More from Project ATOM block come from the template.
+    h += '  <div class="shell visitor-counter-wrap"><div data-visitor-odometer data-visitor-site="bucksley"></div></div>\n'
     h += footer(family=True)
     write("index.html", h)
 
@@ -821,7 +822,7 @@ def privacy():
         </section>
         <section id="website">
           <h2>This website</h2>
-          <p>bucksley.ai has no sign-up form and no account. If you click Allow analytics, the site loads Google Analytics, which sets cookies to count visits, page views and link clicks. Page addresses are sent without query strings, and advertising features are off. If you decline, Google Analytics does not load. Change your choice any time with Analytics settings in the footer.</p>
+          <p>bucksley.ai has no sign-up form and no account. The homepage shows an aggregate visitor count. An empty request to Project ATOM adds to the total. A number stored only in this browser helps avoid counting repeat visits. The counter does not use cookies or store visitor identities, IP addresses, referrers, or page-view histories.</p>
         </section>
         <section id="feedback">
           <h2>Feedback and support</h2>

@@ -601,8 +601,6 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 .missing-hero h1 { max-width: 17ch; }
 .missing-hero img { margin-inline: auto; margin-bottom: 23px; }
 
-/* Consent banner colors for this site. assets/analytics.css stays as shared; these win by specificity. */
-body .analytics-choice { --ga-bg: var(--surface); --ga-text: var(--ink); --ga-muted: var(--ink-2); --ga-line: var(--line-2); --ga-accent: var(--fill); --ga-accent-ink: var(--fill-ink); box-shadow: var(--shadow); }
 
 /* Hero title on two lines; no glow behind the download intro. */
 .hero h1 em { display: block; }
