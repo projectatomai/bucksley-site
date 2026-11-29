@@ -3,15 +3,15 @@
     <channel>
         <title>Bucksley</title>
         <item>
-            <title>0.1.13</title>
-            <pubDate>Sat, 28 Nov 2026 10:30:58 -0500</pubDate>
+            <title>0.1.14</title>
+            <pubDate>Sat, 28 Nov 2026 22:37:45 -0500</pubDate>
             <link>https://bucksley.ai</link>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>0.1.13</sparkle:shortVersionString>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>0.1.14</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>The Project ATOM link in Settings now shows the atom icon.</p>
+            <description><![CDATA[<p>Free Money Learning lessons and a private, read-only stock watchlist. Quotes open on Nasdaq; company filings on SEC EDGAR.</p>
 ]]></description>
-            <enclosure url="https://bucksley.ai/downloads/Bucksley-0.1.13.dmg" length="4726164" type="application/octet-stream" sparkle:edSignature="M6d94vxq57F15/1+NgPIBjY8/DSDA8zgVk2V9x46F/WjH3GsF8A+Nkr0KeGQgQsXMHDDug/vlza+xQq6/IHsBA=="/>
+            <enclosure url="https://bucksley.ai/downloads/Bucksley-0.1.14.dmg" length="4807830" type="application/octet-stream" sparkle:edSignature="MOBXggU9mmMUqSEi22pqkW9Z6vO6VmxnUIcahjX1PrsX2E3HxGzAZ1UUOATYzXlm0+rJqHvbYp6EllqRtBLxDQ=="/>
         </item>
     </channel>
 </rss>
