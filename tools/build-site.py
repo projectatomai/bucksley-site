@@ -39,8 +39,6 @@ def current_release():
     return rel if len(rel) == 4 else None
 
 
-raise SystemExit("Public release hold: restore generation only after release approval.")
-
 REL = current_release()
 LIVE = REL is not None
 DMG = f"/downloads/Bucksley-{REL['version']}.dmg" if LIVE else None
