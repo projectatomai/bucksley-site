@@ -372,6 +372,10 @@ def index():
           <h2>Know where it went. <em>Decide where it goes.</em></h2>
           <p class="lead">Bucksley does the everyday work of a paid finance app without the subscription or the account: it pulls in your transactions, files them, and shows you how the month is going at a glance.</p>
         </div>
+        <figure class="native-demo-shot">
+          <img src="/assets/screens/bucksley-mac-overview.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Bucksley’s Mac Overview with account balances on the left and a net worth chart, budgets, and recent transactions on the right.">
+          <figcaption>The Bucksley Mac app, shown with sample accounts from the SimpleFIN demo bank.</figcaption>
+        </figure>
         <div class="bento">
           <article class="card wide">
             <h3>Transactions you can actually tidy</h3>
@@ -635,6 +639,10 @@ def download():
         <li><div><strong>Connect your accounts.</strong><p>Use your SimpleFIN Bridge setup token or your own Plaid keys, or import a CSV from another finance app. Connection secrets are saved in the Keychain.</p></div></li>
         <li><div><strong>Review and budget.</strong><p>Bucksley files new transactions by category. Mark them reviewed, add rules and set budgets. Or connect an agent and let it help: see <a href="/mcp/">MCP setup</a>.</p></div></li>
       </ol>
+      <figure class="native-demo-shot">
+        <img src="/assets/screens/bucksley-mac-transactions.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Transactions screen in Bucksley for Mac, with its account sidebar and a list of categorized transactions.">
+        <figcaption>After setup, open Transactions to review your activity. The Mac app is shown here with demo bank data.</figcaption>
+      </figure>
       <p><strong>Automatic updates.</strong> Bucksley checks for new versions and installs signed updates for you. You can also choose <strong>Check for Updates</strong> from the Bucksley menu.</p>
       <details class="download-verification">
         <summary>Verify your download</summary>

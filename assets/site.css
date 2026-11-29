@@ -657,3 +657,16 @@ body > footer::before { content: ""; position: absolute; left: 0; right: 0; bott
   .gw-title { flex-wrap: wrap; }
   .tabs, .chooser { flex-wrap: wrap; }
 }
+
+.native-demo-shot { margin: 1.75rem 0; }
+.native-demo-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.native-demo-shot figcaption {
+  margin-top: .65rem;
+  font-size: .875rem;
+  line-height: 1.45;
+}
