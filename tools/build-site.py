@@ -58,7 +58,7 @@ DESC = ("Bucksley is a free, local-first personal finance app for Mac and iPhone
 TITLE = "Bucksley · Every account in one place, on your Mac and iPhone"
 
 ORG = {"@type": "Organization", "@id": "https://projectatom.ai/#org", "name": "Project ATOM", "url": "https://projectatom.ai/",
-       "logo": "https://projectatom.ai/action/atom/atom-lockup.webp"}
+       "logo": "https://bucksley.ai/project-atom/atom-lockup.webp"}
 APP = {"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Bucksley", "url": f"{SITE}/", "description": DESC,
        "applicationCategory": "FinanceApplication", "applicationSubCategory": "Personal finance and budgeting",
        "operatingSystem": "macOS 15 or later, iOS 18 or later", "isAccessibleForFree": True,
