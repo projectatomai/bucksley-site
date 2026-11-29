@@ -3,15 +3,15 @@
     <channel>
         <title>Bucksley</title>
         <item>
-            <title>0.1.14</title>
-            <pubDate>Sat, 28 Nov 2026 22:37:45 -0500</pubDate>
+            <title>0.1.17</title>
+            <pubDate>Sun, 29 Nov 2026 08:20:29 -0500</pubDate>
             <link>https://bucksley.ai</link>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>0.1.14</sparkle:shortVersionString>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>0.1.17</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>Free Money Learning lessons and a private, read-only stock watchlist. Quotes open on Nasdaq; company filings on SEC EDGAR.</p>
+            <description><![CDATA[<p>Settings now keeps feedback, sharing and support without rating requests or app promotions.</p>
 ]]></description>
-            <enclosure url="https://bucksley.ai/downloads/Bucksley-0.1.14.dmg" length="4807830" type="application/octet-stream" sparkle:edSignature="MOBXggU9mmMUqSEi22pqkW9Z6vO6VmxnUIcahjX1PrsX2E3HxGzAZ1UUOATYzXlm0+rJqHvbYp6EllqRtBLxDQ=="/>
+            <enclosure url="https://bucksley.ai/downloads/Bucksley-0.1.17.dmg" length="4766270" type="application/octet-stream" sparkle:edSignature="jBSSldEvVPwbwOX82ZIK8y+0XYODJZXG833AYB0UML9hURTC93lq3gcLaqFmYvbCy+u4snBDKiR3oyenmh1dAA=="/>
         </item>
     </channel>
 </rss>
