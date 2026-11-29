@@ -670,3 +670,8 @@ body > footer::before { content: ""; position: absolute; left: 0; right: 0; bott
   font-size: .875rem;
   line-height: 1.45;
 }
+
+.atom-family-block .family-entry > span .family-store {
+  display: block;
+  margin: 5px 0 3px;
+}
