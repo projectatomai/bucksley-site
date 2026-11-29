@@ -629,3 +629,31 @@ body > footer::before { content: ""; position: absolute; left: 0; right: 0; bott
 .take-action:hover { background: color-mix(in oklab, var(--ta) 12%, transparent); border-color: var(--ta); color: var(--ta-hover); transform: translateY(-1px); }
 .take-action:focus-visible { outline: 2px solid var(--ta); outline-offset: 2px; }
 @media (max-width: 900px) { .support-actions { margin-top: 14px; } .support-actions > a { width: 100%; } }
+
+/* Keep mobile navigation, demo controls and disclosure headings tappable
+   without extending one control over its neighbors or changing inline links. */
+@media (max-width: 900px) {
+  .nav .wordmark,
+  .nav nav > a,
+  .hero .bk-share,
+  .download-support .button,
+  .download-verification summary,
+  .tabs > button,
+  .seg > button,
+  .chooser button,
+  .acct,
+  .ask-go,
+  .pbtn,
+  .family-store,
+  .family-hub { min-block-size: 44px; }
+  .tabs > button,
+  .seg > button,
+  .chooser button,
+  .ask-go { min-inline-size: 44px; }
+  .nav .wordmark, .nav nav > a { align-content: center; }
+  .download-verification summary, .family-store, .family-hub { align-content: center; }
+}
+@media (max-width: 720px) {
+  .gw-title { flex-wrap: wrap; }
+  .tabs, .chooser { flex-wrap: wrap; }
+}
