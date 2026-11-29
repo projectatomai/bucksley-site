@@ -12,6 +12,14 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  // Public release hold. Stored installers and signed update feeds are untouched.
+  if (/^\/downloads(?:\/|$)|^\/appcast(?:-legacy)?\.xml(?:\/)?$|^\/download\/.+\.(?:dmg|zip|pkg)$/i.test(path)) {
+    return new Response(request.method === 'HEAD' ? null : 'Coming soon. App downloads are not available yet.\n', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  }
+
   if (path === '/analytics-consent.gif') {
     const choice = url.searchParams.get('choice');
     const response = await next();

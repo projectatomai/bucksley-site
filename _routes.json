@@ -1,5 +1,12 @@
 {
   "version": 1,
-  "include": ["/analytics-consent.gif", "/downloads/*"],
+  "include": [
+    "/analytics-consent.gif",
+    "/downloads/*",
+    "/downloads",
+    "/download/*",
+    "/appcast.xml",
+    "/appcast-legacy.xml"
+  ],
   "exclude": []
 }
