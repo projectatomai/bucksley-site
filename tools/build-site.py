@@ -88,7 +88,7 @@ ICON_ACTION = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 NEWSLETTER = "https://projectatom.ai/apps?app=bucksley#feedback"
 
 NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm")]
-FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Support"), ("/privacy/", "Privacy"), ("/terms/", "Terms"),
+FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Support"), ("/privacy/", "Privacy"), ("/app-notices/", "App notices"),
             ("https://projectatom.ai/", "Project ATOM"), ("https://projectatom.ai/apps?app=bucksley#feedback", "Send Feedback")]
 
 
@@ -849,21 +849,21 @@ def privacy():
     write("privacy/index.html", h)
 
 
-def terms():
-    t = "Terms · Bucksley"
-    d = "The terms for using Bucksley, a free, public domain app from Project ATOM, and this website."
-    graph = [webpage("/terms/", t, d), crumbs("Terms", "/terms/"), ORG]
-    h = head("/terms/", t, d, graph) + header() + '''  <main id="main">
+def app_notices():
+    t = "App notices · Bucksley"
+    d = "Bucksley software license, connected services, and financial information notices."
+    graph = [webpage("/app-notices/", t, d), crumbs("App notices", "/app-notices/"), ORG]
+    h = head("/app-notices/", t, d, graph) + header() + '''  <main id="main">
     <div class="shell page-head">
-      <span class="mark">terms</span>
-      <h1>Terms</h1>
-      <p class="lead">Plain terms for a free app. Updated November 27, 2026.</p>
+      <span class="mark">notices</span>
+      <h1>App notices</h1>
+      <p class="lead">Licensing, connected services, and financial information. Updated November 27, 2026.</p>
     </div>
     <div class="shell doc single">
       <div class="prose">
         <section>
           <h2>Using Bucksley</h2>
-          <p>Bucksley is a free app from Project ATOM for Mac and iPhone. There is no account to make, nothing to buy and no ads. We share it as a signed download for Mac and through Apple’s TestFlight, and Apple’s own terms apply to anything you get through Apple. By using Bucksley or this website, you agree to these terms.</p>
+          <p>Bucksley is a free app from Project ATOM for Mac and iPhone. There is no account to make, nothing to buy and no ads. We share it as a signed download for Mac and through Apple’s TestFlight, and Apple’s own terms apply to anything you get through Apple.</p>
         </section>
         <section id="license">
           <h2>Public domain</h2>
@@ -887,13 +887,13 @@ def terms():
         </section>
         <section>
           <h2>Changes and contact</h2>
-          <p>If these terms change, the date at the top changes with them. For questions, use the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form</a> or email <a href="mailto:hello@projectatom.ai">hello@projectatom.ai</a>. Our <a href="/privacy/">privacy page</a> explains how Bucksley handles information.</p>
+          <p>If these notices change, the date at the top changes with them. For questions, use the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form</a> or email <a href="mailto:hello@projectatom.ai">hello@projectatom.ai</a>. Our <a href="/privacy/">privacy page</a> explains how Bucksley handles information.</p>
         </section>
       </div>
     </div>
   </main>
 ''' + footer()
-    write("terms/index.html", h)
+    write("app-notices/index.html", h)
 
 
 def notfound():
@@ -963,5 +963,5 @@ Key facts:
     write("llms.txt", text)
 
 
-index(); download(); mcp(); help_page(); privacy(); terms(); notfound(); llms()
+index(); download(); mcp(); help_page(); privacy(); app_notices(); notfound(); llms()
 print("ok", REL or "coming soon")
