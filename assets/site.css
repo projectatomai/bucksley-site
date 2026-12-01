@@ -675,3 +675,8 @@ body > footer::before { content: ""; position: absolute; left: 0; right: 0; bott
   display: block;
   margin: 5px 0 3px;
 }
+
+/* Monochrome presentation includes images, illustrations, embedded demos, and
+   CSS artwork. Filter the document root, not a layout wrapper, so fixed/sticky
+   controls retain their viewport behavior. Original media remain intact. */
+html { filter: grayscale(1); }

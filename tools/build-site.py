@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bucksley.ai"
 GSC = "7iIXr-PMFJ_aGS43oSrPEZ5DRntgBF09yLD61lN2gac"  # google-site-verification token for the home page, once Search Console has one
 BING = "E2001B47E91F72A19BB1E8E642B26928"  # account-wide msvalidate.01 token
-V = "20261125"  # cache-buster for the icon, favicon and social card
+V = "mono1"  # cache-buster for the icon, favicon and social card
 FAMILY = open(os.path.join(ROOT, "tools", "family.html")).read()
 
 
@@ -104,7 +104,7 @@ def head(path, title, desc, graph, noindex=False, home=False):
     else:
         meta.append(f'  <meta name="description" content="{desc}">')
     meta += ['  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
-             '  <meta name="theme-color" content="#0d0e17" media="(prefers-color-scheme: dark)">']
+             '  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">']
     if not noindex:
         meta += [
             f'  <link rel="canonical" href="{url}">',
@@ -124,7 +124,7 @@ def head(path, title, desc, graph, noindex=False, home=False):
             meta.append(f'  <meta name="google-site-verification" content="{GSC}">')
         meta.append(f'  <meta name="msvalidate.01" content="{BING}">')
     meta += [f'  <link rel="icon" href="/favicon.png?v={V}" type="image/png">', f'  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">',
-             '  <link rel="stylesheet" href="/assets/site.css">',
+             '  <link rel="stylesheet" href="/assets/site.css?v=mono1">',
              '  <link rel="stylesheet" href="/atom-family.css">' if home else None,
              '  <link rel="stylesheet" href="/project-atom/project-atom-promo.css?v=20261126b">' if home else None,
              '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
