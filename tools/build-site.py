@@ -163,7 +163,6 @@ def footer(family=False):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in FOOT_NAV)
     return (FAMILY if family else "") + f'''  <footer>
     <div class="shell footer">
-      <a class="product-credit" href="https://projectatom.ai/" target="_blank" rel="noopener noreferrer"><img src="/project-atom/atom-icon.svg?v=20261127" width="24" height="24" alt="" style="width:24px;height:24px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.12);outline:0;border:0;filter:none"><span>A Project ATOM project</span></a>
       <nav aria-label="Footer">{nav}</nav>
       <nav aria-label="Contribute to Bucksley">
         <a href="https://github.com/projectatomai/bucksley">Bucksley source code</a>
