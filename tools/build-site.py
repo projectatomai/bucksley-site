@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the bucksley-site pages (index, download, mcp, help, privacy, 404) and llms.txt on the house
 app-site template, with one shared head, header and footer. tools/family.html is the template's
-home-page tail (community and newsletter callouts, </main>, the More from Project ATOM block), kept
+home-page tail (community and newsletter callouts, </main>, the block), kept
 unchanged apart from the app name.
 
 Two states. Until the first signed Mac build ships, every page says "Coming soon" and the JSON-LD
@@ -54,8 +54,8 @@ DESC = ("Bucksley is a free, local-first personal finance app for Mac and iPhone
         "never moves money, and keeps your data on your devices and in your own iCloud, with no Bucksley server. " + STATUS)
 TITLE = "Bucksley · Every account in one place, on your Mac and iPhone"
 
-ORG = {"@type": "Organization", "@id": "https://projectatom.ai/#org", "name": "Project ATOM", "url": "https://projectatom.ai/",
-       "logo": "https://bucksley.ai/project-atom/atom-lockup.webp"}
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Bucksley", "url": f"{SITE}/",
+       "logo": f"{SITE}/assets/icon.png"}
 APP = {"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Bucksley", "url": f"{SITE}/", "description": DESC,
        "applicationCategory": "FinanceApplication", "applicationSubCategory": "Personal finance and budgeting",
        "operatingSystem": "macOS 15 or later, iOS 18 or later", "isAccessibleForFree": True,
@@ -67,8 +67,7 @@ APP = {"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Bucksley"
                        "Categories, groups and rules", "Budgets with rollover and pace", "Recurring bills and subscriptions",
                        "Ask Bucksley, with Apple's on-device model by default", "iPhone review inbox synced through your private iCloud",
                        "Read-only: never moves money", "Built-in MCP server with 18 tools for Claude Code, Codex and Claude chat"],
-       "author": {"@id": "https://projectatom.ai/#org"}, "publisher": {"@id": "https://projectatom.ai/#org"},
-       "sameAs": ["https://projectatom.ai/apps"]}
+       "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}}
 if LIVE:
     APP.update({"softwareVersion": REL["version"], "downloadUrl": SITE + DMG, "installUrl": f"{SITE}/download/"})
 
@@ -85,11 +84,10 @@ ICON_CHAT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 ICON_HOME = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
 ICON_HELP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'
 ICON_ACTION = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg>'
-NEWSLETTER = "https://projectatom.ai/apps?app=bucksley#feedback"
+NEWSLETTER = "/download/"
 
 NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm")]
-FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Support"), ("/privacy/", "Privacy"), ("/app-notices/", "App notices"),
-            ("https://projectatom.ai/apps?app=bucksley#feedback", "Send Feedback")]
+FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Help"), ("/privacy/", "Privacy"), ("/app-notices/", "App notices")]
 
 
 def ld(graph):
@@ -118,15 +116,13 @@ def head(path, title, desc, graph, noindex=False, home=False):
             '  <meta name="twitter:card" content="summary_large_image">',
             f'  <meta name="twitter:title" content="{title}">', f'  <meta name="twitter:description" content="{desc}">',
             f'  <meta name="twitter:image" content="{SITE}/social-card.png?v={V}">',
-            '  <meta name="author" content="Project ATOM">']
+            '  <meta name="author" content="Bucksley">']
     if home:
         if GSC:
             meta.append(f'  <meta name="google-site-verification" content="{GSC}">')
         meta.append(f'  <meta name="msvalidate.01" content="{BING}">')
     meta += [f'  <link rel="icon" href="/favicon.png?v={V}" type="image/png">', f'  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">',
-             '  <link rel="stylesheet" href="/assets/site.css?v=mono2">',
-             '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
-             '  <script src="/assets/visitor-odometer.v1.js" defer></script>' if home else None,
+             '  <link rel="stylesheet" href="/assets/site.css?v=20261201">',
              '  <script src="/assets/site.js" defer></script>' if home else None,
              '  <script src="/assets/share.js" defer></script>' if home else None,
              f'  <title>{title}</title>', ('  ' + ld(graph)) if graph else None]
@@ -162,14 +158,9 @@ def footer(family=False):
     return (FAMILY if family else "") + f'''  <footer>
     <div class="shell footer">
       <nav aria-label="Footer">{nav}</nav>
-      <nav aria-label="Contribute to Bucksley">
-        <a href="https://github.com/projectatomai/bucksley">Bucksley source code</a>
-        <a href="https://github.com/projectatomai/bucksley/pulls">Bucksley pull requests</a>
-        <a href="https://projectatom.ai/apps#open-source">Contributor guide</a>
-      </nav>
     </div>
     <div class="shell footer-credit">
-      <span>Hosted on Cloudflare</span>
+      <span>© Bucksley</span>
     </div>
   </footer>
   <script src="/assets/pm-year.js" defer></script>
@@ -185,7 +176,7 @@ def crumbs(name, path):
 
 def webpage(path, name, desc):
     return {"@type": "WebPage", "@id": f"{SITE}{path}#webpage", "url": SITE + path, "name": name, "description": desc,
-            "isPartOf": {"@id": f"{SITE}/#website"}, "inLanguage": "en-US", "publisher": {"@id": "https://projectatom.ai/#org"},
+            "isPartOf": {"@id": f"{SITE}/#website"}, "inLanguage": "en-US", "publisher": {"@id": f"{SITE}/#org"},
             "about": {"@id": f"{SITE}/#app"}}
 
 
@@ -323,7 +314,7 @@ TOOLS = [("get_status", "Which connections are set up, how many accounts and tra
 
 def index():
     graph = [{"@type": "WebSite", "@id": f"{SITE}/#website", "url": SITE + "/", "name": "Bucksley", "description": DESC, "inLanguage": "en-US",
-              "publisher": {"@id": "https://projectatom.ai/#org"}},
+              "publisher": {"@id": f"{SITE}/#org"}},
              {**webpage("/", TITLE, DESC), "mainEntity": {"@id": f"{SITE}/#app"}}, APP, ORG]
     share = ('<button type="button" class="pm-share-btn bk-share" data-pm-share data-share-url="https://bucksley.ai/" data-share-title="Bucksley" '
              'data-share-text="Every account, one honest picture. Free personal finance for Mac and iPhone." aria-haspopup="menu" aria-label="Share Bucksley">'
@@ -340,7 +331,6 @@ def index():
     h = head("/", TITLE, DESC, graph, home=True) + header()
     h += f'''
   <main id="main">
-    <div class="shell visitor-counter-wrap"><div data-visitor-odometer data-visitor-site="bucksley"></div></div>
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell">
         <p class="pill"><i></i>{pill}</p>
@@ -358,7 +348,7 @@ def index():
           <div><dt>0</dt><dd>Bucksley servers. Your finances stay on your devices</dd></div>
           <div><dt>4</dt><dd>ways in: SimpleFIN, your own Plaid keys, Apple Wallet and CSV</dd></div>
           <div><dt>18</dt><dd>MCP tools for the agent you connect</dd></div>
-          <div><dt>$0</dt><dd>free and open source</dd></div>
+          <div><dt>100%</dt><dd>free and open source</dd></div>
         </dl>
       </div>
     </section>
@@ -522,7 +512,7 @@ def index():
       <div class="shell">
         <span class="mark">coming soon</span>
         <h2 id="closing-title">Free and <em>open source.</em></h2>
-        <p class="lead">Bucksley is in development for Mac and iPhone. Check back at projectatom.ai for news.</p>
+        <p class="lead">Bucksley is in development for Mac and iPhone. Check back here for news.</p>
         <div class="actions actions-left">
           <a class="button" href="{NEWSLETTER}" target="_blank" rel="noopener noreferrer">{ICON_BELL}Get launch news</a>
           <a class="button secondary" href="/download/">What’s coming {ICON_ARROW}</a>
@@ -530,7 +520,7 @@ def index():
       </div>
     </section>
 '''
-    # Community and newsletter callouts, </main> and the More from Project ATOM block come from the template.
+    # Community and newsletter callouts, </main> and the block come from the template.
     h += footer(family=True)
     write("index.html", h)
 
@@ -609,14 +599,6 @@ def download():
         <h1>Download Bucksley <em>for Mac.</em></h1>
         <p class="lead">Every account, one honest picture. Every feature is free.</p>
       </div>
-      <section class="download-support" aria-labelledby="download-support-title">
-        <span class="support-icon" aria-hidden="true">{ICON_CHAT}</span>
-        <h2 id="download-support-title">Free software. <span>Shaped by people.</span></h2>
-        <p class="support-copy">Every Bucksley feature is free, with nothing to unlock. Report a bug, suggest a bank or a feature, or tell us how Bucksley is working for you.</p>
-        <div class="support-actions">
-          <a class="button secondary" href="https://projectatom.ai/apps?app=bucksley#feedback">{ICON_CHAT}Send Feedback <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
       <div class="download-get">
         <a class="button download-button mac-download" href="{DMG}" download>{big_apple}<span>Download Bucksley {rel("version")}</span></a>
         <p class="fineprint">macOS 15 or later · Version {rel("version")} (build {rel("build")}) · {rel("size")}</p>
@@ -732,8 +714,8 @@ def mcp():
 
 def faq():
     get = (("How do I get it?", "Download the signed and notarized disk image from bucksley.ai/download, open it and drag Bucksley into Applications. It needs macOS 15 or later.")
-           if LIVE else ("When can I get it?", "Bucksley is in development for Mac and iPhone. Check back at projectatom.ai for news."))
-    items = [("What is Bucksley?", "Bucksley is a free personal finance app for Mac and iPhone, from Project ATOM. It brings your bank accounts, cards and investments into one place to track spending, budgets, recurring bills and net worth. It is read-only and has no server: your data stays on your devices and in your own iCloud."),
+           if LIVE else ("When can I get it?", "Bucksley is in development for Mac and iPhone. Check back here for news."))
+    items = [("What is Bucksley?", "Bucksley is a free personal finance app for Mac and iPhone. It brings your bank accounts, cards and investments into one place to track spending, budgets, recurring bills and net worth. It is read-only and has no server: your data stays on your devices and in your own iCloud."),
              get,
              ("Is it free?", "Yes. Bucksley is free and open source, with no account, no trial and nothing to unlock."),
              ("How does it connect to my bank?", "Through services you sign up for yourself: SimpleFIN Bridge, or Plaid with your own developer keys. On iPhone it can also read Apple Card, Apple Cash and Savings through Apple’s FinanceKit. You can also import a CSV export from another finance app."),
@@ -772,10 +754,6 @@ def help_page():
           <h2>Common questions</h2>
 {qa}
         </section>
-        <section id="contact">
-          <h2>Get in touch</h2>
-          <p>Ask a question or tell us which bank or feature you’d like in <a href="https://projectatom.ai/apps?app=bucksley#feedback">our Send feedback</a>, send feedback with <a href="https://projectatom.ai/apps?app=bucksley#feedback">our feedback form</a>, or email <a href="mailto:hello@bucksley.ai">hello@bucksley.ai</a>.</p>
-        </section>
       </div>
     </div>
   </main>
@@ -791,7 +769,7 @@ def privacy():
     <div class="shell page-head">
       <span class="mark">privacy</span>
       <h1>Privacy</h1>
-      <p class="lead">Bucksley is a Project ATOM project. Your financial data stays on your devices and in your own iCloud. We never see it. Updated November 27, 2026.</p>
+      <p class="lead">Your financial data stays on your devices and in your own iCloud. We never see it. Updated November 27, 2026.</p>
     </div>
     <div class="shell doc single">
       <div class="prose">
@@ -824,18 +802,9 @@ def privacy():
           <p>This site runs on <a href="https://www.cloudflare.com/">Cloudflare</a>. Cloudflare serves every page and manages our traffic, so it handles standard request details such as your IP address and browser to deliver the site and protect it from abuse. Our images and downloads are stored in Cloudflare R2. Cloudflare handles that data under its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
           <p>We&rsquo;re not a Cloudflare sponsor. We chose them because we think they&rsquo;re the best value and the best service, and we&rsquo;ll keep using them for as long as that stays true.</p>
         </section>
-        <section id="website">
-          <h2>This website</h2>
-          <p>bucksley.ai has no sign-up form and no account. The homepage shows an aggregate visitor count. An empty request to Project ATOM adds to the total. A number stored only in this browser helps avoid counting repeat visits. The counter does not use cookies or store visitor identities, IP addresses, referrers, or page-view histories.</p>
-        </section>
-        <section id="feedback">
-          <h2>Feedback and support</h2>
-          <p>Help and feedback for Bucksley go through the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form at projectatom.ai</a>. We receive the app you pick, your message and, only if you add it, your email address. The note is emailed to our team through Cloudflare Email. If you leave an email, we use it to reply and follow up. If you leave it out, we can’t reply.</p>
-          <p>The app never sends a report on its own. Only what you type into the form is sent, so please leave private files and details out of it.</p>
-        </section>
         <section id="contact">
           <h2>Questions and changes</h2>
-          <p>We don’t sell your information, and we don’t use it for advertising. To ask what we hold, or to have it corrected or deleted, email <a href="mailto:hello@projectatom.ai">hello@projectatom.ai</a> or use the feedback form. We answer within 30 days.</p>
+          <p>We don’t sell your information, and we don’t use it for advertising. To ask what we hold, or to have it corrected or deleted, email <a href="mailto:hello@bucksley.ai">hello@bucksley.ai</a>. We answer within 30 days.</p>
           <p>If this page changes, the date at the top changes with it.</p>
         </section>
       </div>
@@ -859,7 +828,7 @@ def app_notices():
       <div class="prose">
         <section>
           <h2>Using Bucksley</h2>
-          <p>Bucksley is a free app from Project ATOM for Mac and iPhone. There is no account to make, nothing to buy and no ads. We share it as a signed download for Mac and through Apple’s TestFlight, and Apple’s own terms apply to anything you get through Apple.</p>
+          <p>Bucksley is a free app for Mac and iPhone. There is no account to make, nothing to buy and no ads. We share it as a signed download for Mac and through Apple’s TestFlight, and Apple’s own terms apply to anything you get through Apple.</p>
         </section>
         <section id="license">
           <h2>Public domain</h2>
@@ -883,7 +852,7 @@ def app_notices():
         </section>
         <section>
           <h2>Changes and contact</h2>
-          <p>If these notices change, the date at the top changes with them. For questions, use the <a href="https://projectatom.ai/apps?app=bucksley#feedback">feedback form</a> or email <a href="mailto:hello@projectatom.ai">hello@projectatom.ai</a>. Our <a href="/privacy/">privacy page</a> explains how Bucksley handles information.</p>
+          <p>If these notices change, the date at the top changes with them. For privacy questions, email <a href="mailto:hello@bucksley.ai">hello@bucksley.ai</a>. Our <a href="/privacy/">privacy page</a> explains how Bucksley handles information.</p>
         </section>
       </div>
     </div>
@@ -919,13 +888,12 @@ def llms():
         status = "Bucksley is in development and coming soon for Mac and iPhone."
     text = f"""# Bucksley
 
-> Bucksley is a free, local-first personal finance app for Mac and iPhone, from Project ATOM. It brings bank accounts, cards and investments into one place to track spending, budgets, recurring bills and net worth. It is read-only and never moves money. Data stays on the user's devices and in their own private iCloud; there is no Bucksley server and no account. A built-in MCP server lets AI agents such as Claude Code, Codex and Claude chat work with it. {status}
+> Bucksley is a free, local-first personal finance app for Mac and iPhone. It brings bank accounts, cards and investments into one place to track spending, budgets, recurring bills and net worth. It is read-only and never moves money. Data stays on the user's devices and in their own private iCloud; there is no Bucksley server and no account. A built-in MCP server lets AI agents such as Claude Code, Codex and Claude chat work with it. {status}
 
 Bucksley's website is {SITE}. Other products with similar names are not related to it.
 
 Key facts:
 
-- Maker: Project ATOM, https://projectatom.ai/ (free and open source)
 - Price: free. Every feature is included.
 - License: free and open source (public domain).
 {platform}

@@ -472,8 +472,8 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
    download sit side by side: support card on the left, download on the right. On narrow
    screens they stack: title, support card, download. */
 .download-intro {
-  display: grid; grid-template-columns: minmax(0, 432px) minmax(0, 1fr);
-  grid-template-areas: "card head" "card get";
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "get";
   column-gap: clamp(40px, 6vw, 88px); align-items: center;
   max-width: 1040px; padding-block: clamp(56px, 8vw, 104px) clamp(48px, 7vw, 88px);
   text-align: left;
@@ -533,7 +533,7 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
   .toc strong { width: 100%; margin-bottom: 0; }
 }
 @media (max-width: 900px) {
-  .download-intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "card" "get"; max-width: 560px; padding-top: 36px; text-align: center; }
+  .download-intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "get"; max-width: 560px; padding-top: 36px; text-align: center; }
   .download-intro h1, .download-intro .lead { margin-inline: auto; }
   .download-intro .lead { margin-top: 14px; max-width: 56ch; }
   .download-support { margin-top: 24px; padding: 18px 18px 16px; border-radius: 16px; text-align: left; }
