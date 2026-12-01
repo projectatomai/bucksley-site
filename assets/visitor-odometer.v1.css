@@ -1,6 +1,6 @@
 /* Self-host with visitor-odometer.v1.js. No fonts, images, or other requests. */
 .visitor-odometer {
-  --visitor-accent: #ffad64;
+  --visitor-accent: #ffffff;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px;
   margin-block: 1rem; font: inherit;
 }
@@ -24,7 +24,7 @@
 }
 .visitor-odometer-face {
   color: var(--visitor-accent); font: 600 clamp(14px, 5vw, 24px)/1 ui-monospace, monospace;
-  font-variant-numeric: tabular-nums; text-shadow: 0 0 7px #f580256e;
+  font-variant-numeric: tabular-nums; text-shadow: 0 0 7px #ffffff38;
   animation: visitor-odometer-roll .6s cubic-bezier(.2, .8, .2, 1) both;
 }
 .visitor-odometer-note { font-size: .875rem; }
@@ -38,3 +38,5 @@
   to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .visitor-odometer-face { animation: none; } }
+
+.visitor-counter-wrap { padding-block: .25rem; }

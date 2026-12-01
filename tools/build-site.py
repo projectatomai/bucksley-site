@@ -343,6 +343,7 @@ def index():
     h = head("/", TITLE, DESC, graph, home=True) + header()
     h += f'''
   <main id="main">
+    <div class="shell visitor-counter-wrap"><div data-visitor-odometer data-visitor-site="bucksley"></div></div>
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell">
         <p class="pill"><i></i>{pill}</p>
@@ -533,7 +534,6 @@ def index():
     </section>
 '''
     # Community and newsletter callouts, </main> and the More from Project ATOM block come from the template.
-    h += '  <div class="shell visitor-counter-wrap"><div data-visitor-odometer data-visitor-site="bucksley"></div></div>\n'
     h += footer(family=True)
     write("index.html", h)
 
