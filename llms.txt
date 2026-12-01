@@ -34,7 +34,3 @@ Key facts:
 - Can it move money? No. It only reads balances and transactions.
 - How does it connect to banks? SimpleFIN Bridge or the user's own Plaid keys, Apple FinanceKit on iPhone, or CSV import.
 - Which agents work with Bucksley? Claude Code, Codex and Claude chat, through its local MCP server.
-
-## Optional
-
-- [More Project ATOM apps](https://projectatom.ai/apps): OpenTalon, Inkspring, Jotley, Glimmer, PulseCanvas Studio, Voxley, Graphley and Textley

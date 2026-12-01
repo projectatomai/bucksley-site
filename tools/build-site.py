@@ -89,7 +89,7 @@ NEWSLETTER = "https://projectatom.ai/apps?app=bucksley#feedback"
 
 NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm")]
 FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Support"), ("/privacy/", "Privacy"), ("/app-notices/", "App notices"),
-            ("https://projectatom.ai/", "Project ATOM"), ("https://projectatom.ai/apps?app=bucksley#feedback", "Send Feedback")]
+            ("https://projectatom.ai/apps?app=bucksley#feedback", "Send Feedback")]
 
 
 def ld(graph):
@@ -124,9 +124,7 @@ def head(path, title, desc, graph, noindex=False, home=False):
             meta.append(f'  <meta name="google-site-verification" content="{GSC}">')
         meta.append(f'  <meta name="msvalidate.01" content="{BING}">')
     meta += [f'  <link rel="icon" href="/favicon.png?v={V}" type="image/png">', f'  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={V}">',
-             '  <link rel="stylesheet" href="/assets/site.css?v=mono1">',
-             '  <link rel="stylesheet" href="/atom-family.css">' if home else None,
-             '  <link rel="stylesheet" href="/project-atom/project-atom-promo.css?v=20261126b">' if home else None,
+             '  <link rel="stylesheet" href="/assets/site.css?v=mono2">',
              '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
              '  <script src="/assets/visitor-odometer.v1.js" defer></script>' if home else None,
              '  <script src="/assets/site.js" defer></script>' if home else None,
@@ -571,7 +569,6 @@ def download():
       <p class="lead">{d}</p>
       <div class="actions actions-left">
         <a class="button" href="{NEWSLETTER}" target="_blank" rel="noopener noreferrer">{ICON_BELL}Get launch news</a>
-        <a class="button secondary" href="https://projectatom.ai/" target="_blank" rel="noopener noreferrer">Visit projectatom.ai <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="shell doc single">
@@ -954,10 +951,6 @@ Key facts:
 - Can it move money? No. It only reads balances and transactions.
 - How does it connect to banks? SimpleFIN Bridge or the user's own Plaid keys, Apple FinanceKit on iPhone, or CSV import.
 - Which agents work with Bucksley? Claude Code, Codex and Claude chat, through its local MCP server.
-
-## Optional
-
-- [More Project ATOM apps](https://projectatom.ai/apps): OpenTalon, Inkspring, Jotley, Glimmer, PulseCanvas Studio, Voxley, Graphley and Textley
 """
     write("llms.txt", text)
 

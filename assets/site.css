@@ -415,17 +415,9 @@ h2 em, h1 em { font-style: normal; color: var(--accent); }
 .install-steps li > span, .install-steps li > div { padding-top: 2px; min-width: 0; }
 .install-steps strong { color: var(--ink); font-weight: 600; }
 
-/* Discord callout, just above the newsletter */
-.discord-callout { display: flex; align-items: center; gap: 24px 32px; margin-block: clamp(40px, 6vw, 72px) 16px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); scroll-margin-top: 90px; }
-.discord-avatar { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgb(245 128 37 / .6), 0 0 22px rgb(245 128 37 / .38); }
-.discord-copy { flex: 1; min-width: 0; }
-.discord-callout h2 { margin: 0 0 10px; font: 650 1.75rem/1.15 var(--sans); letter-spacing: -.03em; }
-.discord-callout p { margin: 0; max-width: 560px; color: var(--ink-2); }
-.discord-callout .button { flex-shrink: 0; }
-@media (max-width: 720px) { .discord-callout { flex-direction: column; align-items: flex-start; padding: 28px 24px; } }
 
 /* Newsletter and feedback, as on the other sites */
-.about-us { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: clamp(40px, 6vw, 72px); }
+.about-us { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: clamp(40px, 6vw, 72px); }
 .about-card { padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .about-icon { display: block; color: var(--accent); }
 .about-card h2 { margin: 20px 0 12px; font: 650 1.75rem/1.15 var(--sans); letter-spacing: -.03em; }
