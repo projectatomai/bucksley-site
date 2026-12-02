@@ -6,9 +6,20 @@
 // Set to { path: "/appcast.xml", userAgent: /^App\/1\.0\.[0-3] Sparkle\//, to: "/appcast-legacy.xml" } only if old builds need a legacy feed.
 const LEGACY_APPCAST = null;
 
+// /careers was removed (Brad 2026-12-02). Answer it here with the normal 404 page, without asking
+// the asset layer, which still holds a stale copy of the old careers page.
+const REMOVED_PATHS = new Set(['/careers', '/careers/']);
+
+async function removedPage(env, url) {
+  let page = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
+  if (page.status >= 300 && page.status < 400) page = await env.ASSETS.fetch(new Request(new URL(page.headers.get('location') || '/404', url)));
+  return new Response(page.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+  if (REMOVED_PATHS.has(url.pathname)) return removedPage(env, url);
   const path = url.pathname;
 
   if (LEGACY_APPCAST && path === LEGACY_APPCAST.path && LEGACY_APPCAST.userAgent.test(request.headers.get('user-agent') || '')) {
