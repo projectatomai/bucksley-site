@@ -163,7 +163,7 @@ def footer(family=False):
       <nav aria-label="Footer">{nav}</nav>
     </div>
     <div class="shell footer-credit">
-      <span>© Bucksley</span>
+      <span>Bucksley</span>
     </div>
   </footer>
   <script src="/assets/pm-year.js" defer></script>
