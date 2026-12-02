@@ -19,6 +19,9 @@ GSC = "7iIXr-PMFJ_aGS43oSrPEZ5DRntgBF09yLD61lN2gac"  # google-site-verification 
 BING = "E2001B47E91F72A19BB1E8E642B26928"  # account-wide msvalidate.01 token
 V = "mono1"  # cache-buster for the icon, favicon and social card
 FAMILY = open(os.path.join(ROOT, "tools", "family.html")).read()
+# The one careers template (careers main + "Join our team" home band), shared across Project ATOM sites.
+CAREERS_MAIN = open(os.path.join(ROOT, "tools", "careers-main.html")).read().strip()
+HOME_BAND = open(os.path.join(ROOT, "tools", "home-band.html")).read().strip()
 
 
 def current_release():
@@ -84,8 +87,8 @@ ICON_HELP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 ICON_ACTION = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg>'
 NEWSLETTER = "/download/"
 
-NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm")]
-FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Help"), ("/privacy/", "Privacy"), ("/careers/", "Careers"), ("/app-notices/", "App notices")]
+NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm"), ("/careers/", "Careers", "nav-hide-sm")]
+FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Help"), ("/privacy/", "Privacy"), ("/research/", "Research"), ("/careers/", "Careers"), ("/app-notices/", "App notices")]
 
 
 def ld(graph):
@@ -155,7 +158,7 @@ def header(current=None, body_class=None):
 
 def footer(family=False):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in FOOT_NAV)
-    return (FAMILY if family else "") + f'''  <footer>
+    return (FAMILY + "  " + HOME_BAND + "\n" if family else "") + f'''  <footer>
     <div class="shell footer">
       <nav aria-label="Footer">{nav}</nav>
     </div>
@@ -923,14 +926,14 @@ Key facts:
     write("llms.txt", text)
 
 
-CAREERS_BODY = '<main class="cr">\n<h1>Careers</h1>\n<p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>\n<p class="cr-bonus">Our team members can earn crypto bonuses.</p>\n<form id="cr-form" novalidate>\n<label for="cr-request">Your request</label>\n<textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>\n<div class="cr-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>\n<button type="submit">Send request</button>\n<p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>\n</form>\n</main>\n<script src="/careers/careers.js" defer></script>'
+CAREERS_BODY = CAREERS_MAIN + '\n<script src="/careers/careers.js" defer></script>'
 
 
 def careers():
     """One-field request form posting to /api/request (careers-intake Worker route). careers.css/js live in careers/."""
-    d = "Careers at Bucksley. Send us a short request to work with us."
-    graph = [webpage("/careers/", "Careers · Bucksley", d), crumbs("Careers", "/careers/"), ORG]
-    h = head("/careers/", "Careers · Bucksley", d, graph) + header() + '  <link rel="stylesheet" href="/careers/careers.css">\n' + CAREERS_BODY + "\n" + footer()
+    d = "Join our team at Bucksley. Part-time roles, a guaranteed wage, a Bitcoin bonus paid out automatically every day, and holistic health care."
+    graph = [webpage("/careers/", "Careers | Bucksley", d), crumbs("Careers", "/careers/"), ORG]
+    h = head("/careers/", "Careers | Bucksley", d, graph) + header() + '  <link rel="stylesheet" href="/careers/careers.css">\n' + CAREERS_BODY + "\n" + footer()
     write("careers/index.html", h)
 
 
