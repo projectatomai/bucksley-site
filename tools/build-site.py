@@ -59,8 +59,6 @@ ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Bucksley", "url"
 APP = {"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "Bucksley", "url": f"{SITE}/", "description": DESC,
        "applicationCategory": "FinanceApplication", "applicationSubCategory": "Personal finance and budgeting",
        "operatingSystem": "macOS 15 or later, iOS 18 or later", "isAccessibleForFree": True,
-       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
-                  "availability": "https://schema.org/InStock" if LIVE else "https://schema.org/PreOrder"},
        "image": f"{SITE}/assets/icon.png?v={V}",
        "featureList": ["Net worth, accounts and transactions in one place", "Bank connections through SimpleFIN Bridge or your own Plaid keys",
                        "Apple Card, Apple Cash and Savings on iPhone through FinanceKit", "CSV import from other finance apps",
@@ -894,7 +892,6 @@ Bucksley's website is {SITE}. Other products with similar names are not related 
 
 Key facts:
 
-- Price: free. Every feature is included.
 - License: free and open source (public domain).
 {platform}
 {install}
