@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the bucksley-site pages (index, download, mcp, help, privacy, 404) and llms.txt on the house
+"""Writes the bucksley-site pages (index, download, mcp, help, privacy, 404) on the house
 app-site template, with one shared head, header and footer. tools/family.html is the template's
 home-page tail (community and newsletter callouts, </main>, the block), kept
 unchanged apart from the app name.
@@ -89,7 +89,7 @@ FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MC
 
 
 def ld(graph):
-    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")) + "</script>"
+    return ""  # NO SEO: no schema.org structured data
 
 
 def head(path, title, desc, graph, noindex=False, home=False):
@@ -103,7 +103,6 @@ def head(path, title, desc, graph, noindex=False, home=False):
              '  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">']
     if not noindex:
         meta += [
-            f'  <link rel="canonical" href="{url}">',
             '  <meta property="og:type" content="website">', '  <meta property="og:site_name" content="Bucksley">',
             '  <meta property="og:locale" content="en_US">',
             f'  <meta property="og:title" content="{title}">', f'  <meta property="og:description" content="{desc}">',
@@ -877,6 +876,7 @@ def notfound():
 
 
 def llms():
+    return  # NO SEO: no llms.txt
     if LIVE:
         platform = f"- Platform: Mac, macOS 15 or later. The iPhone and iPad companion app (iOS 18 or later) is in beta on TestFlight ({TESTFLIGHT}) and pairs with the Mac app. It is not on the App Store."
         install = (f"- Install: a signed and notarized disk image from {SITE}/download/ with signed automatic updates (Sparkle).\n"

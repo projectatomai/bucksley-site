@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: tools/set-release.sh VERSION BUILD SHA256 BYTES
 # Points the whole site at downloads/Bucksley-VERSION.dmg: the first run switches every page from
-# "Coming soon" to the real Mac download. It regenerates the pages and llms.txt with
+# "Coming soon" to the real Mac download. It regenerates the pages with
 # tools/build-site.py --release (download page, home page, header, help, privacy, and the JSON-LD
 # softwareVersion, downloadUrl and InStock offer on every page). Run by bucksley/scripts/release-mac.sh
 # after it copies the DMG to downloads/ and the feed to appcast.xml. SHA256 and BYTES may be
@@ -36,4 +36,3 @@ python3 tools/build-site.py --release "$version" "$build" "$sha" "$size"
 grep -q "Bucksley-$version.dmg" download/index.html || { echo 'The download page has no link to the DMG.' >&2; exit 1; }
 echo "Site points at $dmg (version $version, build $build, $size, SHA-256 $sha)."
 grep -n "data-release=\"\(version\|build\|size\|sha\)\"" download/index.html | sed -E 's/^([0-9]+):.*(data-release="[a-z]+">[^<]*).*/  download\/index.html:\1 \2/'
-grep -n '^- Current release' llms.txt
