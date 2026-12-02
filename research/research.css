@@ -10,3 +10,28 @@
 .rs-item p{margin:0;font-size:16px;line-height:1.6}
 .rs-src{font-size:14px!important;opacity:.7;margin:0 0 8px!important}
 .rs-updated{font-size:14px;opacity:.65;margin-top:28px}
+.rs-plan{margin:8px 0 40px}
+.rs-plan p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.rs-h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:40px 0 14px}
+.rs-h3{font-size:20px;line-height:1.3;margin:30px 0 12px}
+.rs-status{border-left:4px solid currentColor;padding:8px 14px;background:rgba(128,128,128,.07);border-radius:0 10px 10px 0}
+.rs-small{font-size:15px!important;opacity:.8}
+.rs-flow{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;counter-reset:f}
+.rs-flow li{position:relative;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:38px 14px 14px;background:rgba(128,128,128,.05);counter-increment:f}
+.rs-flow li::before{content:counter(f);position:absolute;top:10px;left:14px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.rs-flow li::after{content:"";position:absolute;top:21px;left:42px;right:14px;border-top:1px dashed rgba(128,128,128,.6)}
+.rs-flow li b{display:block;font-size:16px;margin-bottom:4px}
+.rs-flow li span{display:block;font-size:15px;line-height:1.5;opacity:.85}
+.rs-tree{overflow-x:auto;padding:4px 0 8px}
+.rs-tree ul{list-style:none;margin:0;padding-left:22px;position:relative}
+.rs-tree>ul{padding-left:0}
+.rs-tree li{position:relative;padding:6px 0 6px 18px}
+.rs-tree>ul>li{padding-left:0}
+.rs-tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid rgba(128,128,128,.55)}
+.rs-tree li::after{content:"";position:absolute;left:0;top:19px;width:14px;border-top:1px solid rgba(128,128,128,.55)}
+.rs-tree li:last-child::before{bottom:auto;height:19px}
+.rs-tree>ul>li::before,.rs-tree>ul>li::after{display:none}
+.rs-tree span{display:inline-block;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:6px 12px;font-size:15px;background:rgba(128,128,128,.06)}
+.rs-tree>ul>li>span{font-weight:700;border-width:2px}
+.rs-bullets{margin:0 0 8px;padding-left:22px}
+.rs-bullets li{font-size:16px;line-height:1.6;margin:2px 0}
