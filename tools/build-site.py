@@ -123,6 +123,8 @@ def head(path, title, desc, graph, noindex=False, home=False):
              '  <link rel="stylesheet" href="/assets/site.css?v=20261201">',
              '  <script src="/assets/site.js" defer></script>' if home else None,
              '  <script src="/assets/share.js" defer></script>' if home else None,
+             '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
+             '  <script defer src="/assets/visitor-odometer.v1.js"></script>' if home else None,
              f'  <title>{title}</title>', ('  ' + ld(graph)) if graph else None]
     return '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n' + "\n".join(m for m in meta if m) + "\n</head>\n"
 
@@ -332,6 +334,7 @@ def index():
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell">
         <p class="pill"><i></i>{pill}</p>
+        <div class="visitor-welcome" data-visitor-odometer data-visitor-site="bucksley"></div>
         <h1 id="hero-title">Every account. <em>One honest picture.</em></h1>
         <p class="lead">Bucksley brings your bank accounts, cards and investments together on your Mac and iPhone: spending, budgets, recurring bills and net worth in one place. It only reads, it never moves money, and your data stays on your devices and in your own iCloud. <strong>There is no Bucksley server.</strong></p>
         <div class="actions">
