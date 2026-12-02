@@ -85,7 +85,7 @@ ICON_ACTION = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 NEWSLETTER = "/download/"
 
 NAV = [("/#features", "Features", "nav-hide"), ("/#connect", "Connect", "nav-hide"), ("/#iphone", "iPhone", "nav-hide"), ("/mcp/", "MCP setup", "nav-hide-sm")]
-FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Help"), ("/privacy/", "Privacy"), ("/app-notices/", "App notices")]
+FOOT_NAV = [("/download/", "Download" if LIVE else "Coming soon"), ("/mcp/", "MCP setup"), ("/help/", "Help"), ("/privacy/", "Privacy"), ("/careers/", "Careers"), ("/app-notices/", "App notices")]
 
 
 def ld(graph):
@@ -920,5 +920,16 @@ Key facts:
     write("llms.txt", text)
 
 
-index(); download(); mcp(); help_page(); privacy(); app_notices(); notfound(); llms()
+CAREERS_BODY = '<main class="cr">\n<h1>Careers</h1>\n<p>We’re always glad to hear from people who want to build with us. Tell us what kind of work you’d like to do and how we can reach you.</p>\n<p class="cr-bonus">Our team members can earn crypto bonuses.</p>\n<form id="cr-form" novalidate>\n<label for="cr-request">Your request</label>\n<textarea id="cr-request" name="request" required maxlength="4000" placeholder="What work would you like to do with us? Add an email or phone number so we can reply."></textarea>\n<div class="cr-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>\n<button type="submit">Send request</button>\n<p id="cr-msg" class="cr-msg" role="status" aria-live="polite"></p>\n</form>\n</main>\n<script src="/careers/careers.js" defer></script>'
+
+
+def careers():
+    """One-field request form posting to /api/request (careers-intake Worker route). careers.css/js live in careers/."""
+    d = "Careers at Bucksley. Send us a short request to work with us."
+    graph = [webpage("/careers/", "Careers · Bucksley", d), crumbs("Careers", "/careers/"), ORG]
+    h = head("/careers/", "Careers · Bucksley", d, graph) + header() + '  <link rel="stylesheet" href="/careers/careers.css">\n' + CAREERS_BODY + "\n" + footer()
+    write("careers/index.html", h)
+
+
+index(); download(); mcp(); help_page(); privacy(); app_notices(); notfound(); careers(); llms()
 print("ok", REL or "coming soon")
