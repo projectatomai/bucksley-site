@@ -126,7 +126,7 @@ def head(path, title, desc, graph, noindex=False, home=False):
              '  <link rel="stylesheet" href="/assets/visitor-odometer.v1.css">' if home else None,
              '  <script defer src="/assets/visitor-odometer.v1.js"></script>' if home else None,
              f'  <title>{title}</title>', ('  ' + ld(graph)) if graph else None]
-    return '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n' + "\n".join(m for m in meta if m) + "\n</head>\n"
+    return '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n' + "\n".join(m for m in meta if m) + "\n  <!-- no-orphans --><link rel=\"stylesheet\" href=\"/no-orphans.css\"><script src=\"/no-orphans.js\" defer></script><!-- /no-orphans -->\n</head>\n"
 
 
 def header(current=None, body_class=None):
