@@ -581,7 +581,7 @@ def download():
             <li>A way in for your accounts: a SimpleFIN Bridge account, your own Plaid developer keys, Apple Wallet on iPhone, or a CSV export.</li>
             <li>For Ask Bucksley on-device, a Mac or iPhone with Apple Intelligence. Otherwise, your own Claude or OpenAI key.</li>
           </ul>
-          <p>Bucksley will be free, with no account and nothing to unlock. The source will be available on GitHub.</p>
+          <p>Bucksley will be free, with no account and nothing to unlock. The source will be available on Branchwell.</p>
         </section>
       </div>
     </div>
