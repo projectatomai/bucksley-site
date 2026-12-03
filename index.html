@@ -41,7 +41,6 @@
         <a class="nav-hide" href="/#features">Features</a>
         <a class="nav-hide" href="/#connect">Connect</a>
         <a class="nav-hide" href="/#iphone">iPhone</a>
-        <a class="nav-hide-sm" href="/mcp/">MCP setup</a>
         <a class="nav-cta mac-download" href="/download/"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> Download for Mac</a>
       </nav>
     </div>
@@ -144,7 +143,6 @@
         <dl class="facts">
           <div><dt>0</dt><dd>Bucksley servers. Your finances stay on your devices</dd></div>
           <div><dt>4</dt><dd>ways in: SimpleFIN, your own Plaid keys, Apple Wallet and CSV</dd></div>
-          <div><dt>18</dt><dd>MCP tools for the agent you connect</dd></div>
           <div><dt>100%</dt><dd>free and open source</dd></div>
         </dl>
       </div>
@@ -254,42 +252,6 @@
       </div>
     </section>
 
-    <section id="agents" class="section band">
-      <div class="shell agent">
-        <div>
-          <span class="mark">agents</span>
-          <h2>Let your agent <em>do the bookkeeping.</em></h2>
-          <p class="lead">Bucksley has an MCP server built in. Connect Claude Code, Codex or Claude chat and it can answer questions about your money, clear the review queue and write rules. Agents can only look until you allow changes, and every change is logged in the app.</p>
-          <div class="clients">
-            <a href="/mcp/#claude-code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>Claude Code <span aria-hidden="true">→</span></a>
-            <a href="/mcp/#codex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>Codex <span aria-hidden="true">→</span></a>
-            <a href="/mcp/#claude-chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>Claude chat <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="actions"><a class="button secondary" href="/mcp/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>How agent setup works</a></div>
-        </div>
-        <div class="session" data-mode="write">
-          <div class="session-bar">
-            <span id="mode-label">Bucksley › Settings › Agents</span>
-            <span class="chooser"><span class="opts" role="group" aria-labelledby="mode-label">
-              <button type="button" data-mode-to="read" aria-pressed="false">View only</button>
-              <button type="button" data-mode-to="write" aria-pressed="true">Can make changes</button>
-            </span></span>
-          </div>
-          <div class="session-body">
-            <p class="say you">File my coffee runs under Dining and make it stick. Then tell me how dining looks this month.</p>
-            <ul class="calls">
-              <li><div><b>list_transactions</b><span>“Bean There” · 4 unreviewed · filed as Shopping</span></div></li>
-              <li class="only-read blocked"><div><b>set_category</b><span>Agents can view only. Turn on “Let agents make changes” in Settings → Agents.</span></div></li>
-              <li class="only-write"><div><b>set_category</b><span>4 transactions → Dining</span></div></li>
-              <li class="only-write"><div><b>create_rule</b><span>Merchant contains “bean there” → Dining</span></div></li>
-              <li><div><b>get_spending</b><span>Dining · November · $312 of $300</span></div></li>
-            </ul>
-            <p class="say agent-says only-write">Done. Four coffee runs moved to Dining and a rule will file the next ones. Dining is at $312, $12 over its $300 budget.</p>
-            <p class="say agent-says only-read">I found four coffee runs filed as Shopping. Bucksley is set to view only, so I haven’t changed them. Dining is at $312 of $300.</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="privacy" class="section" aria-labelledby="privacy-title">
       <div class="shell">
@@ -300,7 +262,6 @@
         <div class="trio">
           <div><h3>Read-only, always</h3><p>Bucksley reads balances and transactions. It can’t move money, pay bills or make transfers, and it never asks for your bank password.</p></div>
           <div><h3>No Bucksley server</h3><p>Your data lives on your devices and in your own iCloud. There’s no account to make and nothing for us to store.</p></div>
-          <div><h3>Agents on your terms</h3><p>The MCP server runs on your Mac. Agents can only look until you allow changes, and keys are never handed to them. <a href="/privacy/#mcp">How agent access works</a></p></div>
         </div>
       </div>
     </section>
@@ -313,7 +274,6 @@
           <p class="lead">Free for Macs running macOS 15 or later. Code signed, notarized by Apple, and kept up to date automatically. The iPhone and iPad app is in beta on&nbsp;TestFlight.</p>
           <div class="actions">
             <a class="button mac-download" href="/download/"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> Download and install</a>
-            <a class="button secondary" href="/mcp/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>MCP setup</a>
             <a class="button secondary testflight-button" href="https://testflight.apple.com/join/F4wS5fF3" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> Join the TestFlight beta <span aria-hidden="true">↗</span></a>
           </div>
           <p class="fineprint">iPhone and iPad companion beta. Pairs with the Mac&nbsp;app.</p>
@@ -338,7 +298,7 @@
 
   <footer>
     <div class="shell footer">
-      <nav aria-label="Footer"><a href="/download/">Download</a><a href="/mcp/">MCP setup</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/research/">Research</a><a href="/app-notices/">App notices</a></nav>
+      <nav aria-label="Footer"><a href="/download/">Download</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/research/">Research</a><a href="/app-notices/">App notices</a></nav>
     </div>
     <div class="shell footer-credit">
       <span>Bucksley</span>
